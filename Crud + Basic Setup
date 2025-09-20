@@ -1,0 +1,236 @@
+####     Imports
+from logging import raiseExceptions
+import tkinter as tk
+from tkinter import messagebox
+#####    Global Variables
+tasks = []
+categories = []
+global_id_tasks = 1
+global_id_categories = 101
+
+##################
+#   Task init    #
+##################
+
+#### Creates a task
+def add_task(title, priority, description, status):
+  global global_id_tasks
+  task = {"id": global_id_tasks, "priority": priority, "title": title, "description": description, "status": status}
+  tasks.append(task)
+  global_id_tasks += 1
+add_task("buy milk", "low", "Do it", "Active")
+add_task("drink milk", "low", "Do it", "Active")
+print(tasks)
+
+#### Removes a task
+def remove_task(task_id):
+  for i in tasks:
+    if i["id"] == task_id:
+      tasks.remove(i)
+      break
+remove_task(1)
+print(tasks)
+
+#### Selects a task
+def select_task(task_id):
+  for i in tasks:
+    if i["id"] == task_id:
+      return i
+      break
+
+#### Changes priority on task
+def modify_task_priority(task_id, new_priority):
+  for i in tasks:
+    if i["id"] == task_id:
+      if i["priority"] != new_priority:
+        i["priority"] = new_priority
+      else:
+        raise ValueError("Priorities already match")
+modify_task_priority(2, "high")
+print(tasks)
+
+#### Changes title on Task
+def modify_task_title(task_id, new_title):
+  for i in tasks:
+    if i["id"] == task_id:
+      if i["title"] != new_title:
+        i["title"] = new_title
+      else:
+        raise ValueError("Titles already match")
+modify_task_title(2, "eat apples")
+print(tasks)
+
+#### Changes description on task
+def modify_task_description(task_id, new_description):
+  for i in tasks:
+    if i["id"] == task_id:
+      if i["description"] != new_description:
+        i["description"] = new_description
+      else:
+        raise ValueError("Descriptions already match")
+modify_task_description(2, "Bite an Apple")
+print(tasks)
+
+#### Changes status on task
+def modify_task_status(task_id, new_status):
+  for i in tasks:
+    if i["id"] == task_id:
+      if i["status"] != new_status:
+        i["status"] = new_status
+      else:
+        raise ValueError("Statuses already match")
+modify_task_status(2, "Completed")
+print(tasks)
+
+######################
+#   Category init    #
+######################
+
+#### Creates a new category as a dictionary
+def new_category(name, description, active):
+  global global_id_categories
+  key = global_id_categories
+  global_id_categories += 1
+  x = {}
+  x["id"] = key
+  x["name"] = name
+  x["description"] = description
+  x["active"] = active
+  x["cat_tasks"] = []
+  categories.append(x)
+new_category("Work", "Just Work Things", True)
+new_category("Shopping", "Buying things", True)
+print(categories)
+
+#### Views all categories
+def view_all_category():
+  print("printing all categories")
+  for i in categories:
+    print(i)
+  print("finished")
+view_all_category()
+
+#### Views one category
+def view_category(category_id):
+  for i in categories:
+    if i["id"] == category_id:
+      return i
+print("Printing single category")
+print(view_category(102))
+print("categories printed")
+
+#### Removes a task
+def remove_category(category_id):
+  for i in categories:
+    if i["id"] == category_id:
+      categories.remove(i)
+      break
+remove_category(101)
+print(categories)
+
+#### Modifies categories name
+def modify_category_name(global_id_categories, new_name):
+  for i in categories:
+    if i["id"] == global_id_categories:
+      if i["name"] != new_name:
+        i["name"] = new_name
+      else:
+        raise ValueError("Names already match")
+modify_category_name(102, "Chores")
+print(categories)
+
+#### Modifies categories description
+def modify_category_description(global_id_categories, new_description):
+  for i in categories:
+    if i["id"] == global_id_categories:
+      if i["description"] != new_description:
+        i["description"] = new_description
+      else:
+        raise ValueError("Descriptions already match")
+modify_category_description(102, "For household chores")
+print(categories)
+
+#### modifies categories status
+def modify_category_status(global_id_categories, new_status):
+  for i in categories:
+    if i["id"] == global_id_categories:
+      if i["active"] != new_status:
+        i["active"] = new_status
+      else:
+        raise ValueError("Statuses already match")
+modify_category_status(102, False)
+print(categories)
+
+
+####################################
+#    Task Category Interaction    #
+####################################
+
+#### adds tasks to a category
+def task_add_to_category(category_id, task_id):
+  for i in categories:
+    if i["id"] == category_id:
+      i["cat_tasks"].append(task_id)
+task_add_to_category(102, 2)
+print(categories)
+
+#### view tasks in a category gives ID of task
+def view_tasks_in_category(category_id):
+  for i in categories:
+    if i["id"] == category_id:
+      return i["cat_tasks"]
+      for i in cat_tasks:
+        if i["id"] == task_id:
+          return i
+add_task("Watch Movie", "low", "idk", "active")
+task_add_to_category(102, 3)
+print(view_tasks_in_category(102))
+for i in tasks:
+  if i["id"] in view_tasks_in_category(102):
+    print(i)
+
+
+#######################
+#    Creat Viewbox    #
+#######################
+
+
+######## Creating test categories and tasks
+new_category("test", "test", True)
+print(categories)
+add_task("test1", "test1", "test1", "test1")
+print(tasks)
+task_add_to_category(103, 4)
+add_task("test2", "test2", "test2", "test2")
+task_add_to_category(103, 5)
+print(tasks)
+
+######## Init message box
+def show_message_box(title, message):
+  root= tk.Tk()
+  root.withdraw()
+  messagebox.showinfo(title, message)
+  root.destory()
+
+######## Creating title of box from the title of the category
+def category_title_to_box(category_id):
+    for i in categories:
+        if i["id"] == category_id:
+          return str(i["name"])
+x = category_title_to_box(103)
+
+
+
+######## Creating content of box from all tasks in a category
+def task_content_to_box(category_id):
+  content_list = []
+  temp_task_id = view_tasks_in_category(category_id)
+  for i in tasks:
+    if i["id"] in temp_task_id:
+        content_list.append(str(i["title"]))
+  return content_list
+
+tempy = task_content_to_box(103)
+show_message_box(x , tempy)
+
+#show_message_box("Tasks", "this is a message box")
